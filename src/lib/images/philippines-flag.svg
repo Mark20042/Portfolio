@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 45" width="90" height="45">
+	<rect width="90" height="22.5" fill="#0038A8" />
+	<rect y="22.5" width="90" height="22.5" fill="#CE1126" />
+	<path d="M0 0 L39 22.5 L0 45 Z" fill="#FFFFFF" />
+	<g fill="#FCD116">
+		<circle cx="13" cy="22.5" r="5" />
+		<g stroke="#FCD116" stroke-width="1.6" stroke-linecap="round">
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(0 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(45 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(90 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(135 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(180 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(225 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(270 13 22.5)" />
+			<line x1="13" y1="16.2" x2="13" y2="13" transform="rotate(315 13 22.5)" />
+		</g>
+		<path
+			transform="translate(5.6 5.6) scale(2.6)"
+			d="M0 -1 L0.2246 -0.309 L0.9511 -0.309 L0.3633 0.1181 L0.5878 0.809 L0 0.382 L-0.5878 0.809 L-0.3633 0.1181 L-0.9511 -0.309 L-0.2246 -0.309 Z"
+		/>
+		<path
+			transform="translate(5.6 39.4) scale(2.6)"
+			d="M0 -1 L0.2246 -0.309 L0.9511 -0.309 L0.3633 0.1181 L0.5878 0.809 L0 0.382 L-0.5878 0.809 L-0.3633 0.1181 L-0.9511 -0.309 L-0.2246 -0.309 Z"
+		/>
+		<path
+			transform="translate(32.6 22.5) scale(2.6)"
+			d="M0 -1 L0.2246 -0.309 L0.9511 -0.309 L0.3633 0.1181 L0.5878 0.809 L0 0.382 L-0.5878 0.809 L-0.3633 0.1181 L-0.9511 -0.309 L-0.2246 -0.309 Z"
+		/>
+	</g>
+</svg>

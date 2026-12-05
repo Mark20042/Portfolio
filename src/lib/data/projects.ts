@@ -29,6 +29,10 @@ import studentdropout_welcome from '$lib/images/projects/studentdropout_welcome.
 import studentdropout_predict from '$lib/images/projects/studentdropout_predict.png';
 import studentdropout_prediction from '$lib/images/projects/studentdropout_prediction.png';
 import studentdropout_medium from '$lib/images/projects/studentdropout_medium.png';
+import pneumonianormal from '$lib/images/projects/pneumonianormal.png';
+import pneumoniapositive from '$lib/images/projects/pneumoniapositive.png';
+import pneumoniamodelreport from '$lib/images/projects/pneumoniamodelreport.png';
+import pneumoniagraph from '$lib/images/projects/pneumoniagraph.png';
 
 export interface ProjectItem {
 	id: number;
@@ -217,5 +221,30 @@ export const projectsData: ProjectItem[] = [
 		techStack: ['HTML', 'CSS', 'Responsive Design', 'Web Design'],
 		githubLink: undefined,
 		liveDemoLink: undefined
+	},
+	{
+		id: 12,
+		title: 'Chest X-ray Pneumonia Detection',
+		category: 'AI / Web App',
+		description:
+			'Upload a chest X-ray and get a NORMAL or PNEUMONIA probability. A Next.js 16 interface talks to a FastAPI inference service deployed as a Modal web endpoint that loads my trained Keras models — a VGG16 transfer-learning network at 90.54% test accuracy and a custom CNN trained from scratch at 77.56%, both binary sigmoid models on the Kaggle chest_xray dataset. Images are never stored: the bytes live in memory for the length of a single request. Because a single accuracy number hides a lot, the app opens with a model report that shows both checkpoints side by side and states what the metrics leave out — a 16-image validation split that is statistically meaningless, the scratch CNN overfitting (97.9% train vs 77.6% test), and a loss that means the model is often confident but wrong. TensorFlow is loaded once per container, so the first request after idle pays a ~20 second cold start. It is a research prototype, not a diagnostic device.',
+		image: pneumoniapositive,
+		images: [pneumonianormal, pneumoniapositive, pneumoniamodelreport, pneumoniagraph],
+		techStack: [
+			'Next.js 16',
+			'TypeScript',
+			'Tailwind CSS',
+			'Python',
+			'FastAPI',
+			'TensorFlow',
+			'Keras',
+			'VGG16 Transfer Learning',
+			'CNN',
+			'Modal',
+			'Vercel'
+		],
+		githubLink: 'https://github.com/Mark20042/x-ray-pneumonia-detection',
+		liveDemoLink: 'https://pred-pneumonia.vercel.app',
+		featured: true
 	}
 ];

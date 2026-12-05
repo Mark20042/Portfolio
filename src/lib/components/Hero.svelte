@@ -10,6 +10,7 @@
 	import dictLogo from '$lib/images/dict-logo.png';
 	import oracleLogo from '$lib/images/oracle-logo.png';
 	import googleLogo from '$lib/images/google-g.png';
+	import philippinesFlag from '$lib/images/philippines-flag.svg';
 	import { portal } from '$lib/actions/portal';
 
 	import {
@@ -215,9 +216,9 @@
 					<Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
 					Top 116 Most Followed GitHub in
 					<img
-						src="https://camo.githubusercontent.com/63a8c7227a0afb177ce4c90991f3314944d611f06d78fd4099d4c95e1e0d9b41/68747470733a2f2f75706c6f61642e77696b696d656469612e6f72672f77696b6970656469612f636f6d6d6f6e732f392f39392f466c61675f6f665f7468655f5068696c697070696e65732e737667"
+						src={philippinesFlag}
 						alt="Philippines Flag"
-						class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4"
+						class="h-3 w-[18px] shrink-0 rounded-[1px] object-cover ring-1 ring-black/10 sm:h-3.5 sm:w-[21px] dark:ring-white/15"
 					/>
 				</a>
 				<a
