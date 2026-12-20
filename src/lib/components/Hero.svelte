@@ -9,6 +9,7 @@
 	import dictQrCode from '$lib/images/dict-cyberpro-qr.png';
 	import dictLogo from '$lib/images/dict-logo.png';
 	import oracleLogo from '$lib/images/oracle-logo.png';
+	import microsoftLogo from '$lib/images/microsoft.webp';
 	import googleLogo from '$lib/images/google-g.png';
 	import philippinesFlag from '$lib/images/philippines-flag.svg';
 	import { portal } from '$lib/actions/portal';
@@ -265,7 +266,7 @@
 					</button>
 				</div>
 
-				<div class="flex w-full flex-col gap-2 sm:mt-1 sm:flex-row sm:items-center sm:gap-6">
+				<div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
 					<a
 						href="https://www.datacamp.com/certificate/AIEDA0016778679335"
 						target="_blank"
@@ -288,7 +289,7 @@
 					</a>
 				</div>
 
-				<div class="flex w-full sm:mt-2">
+				<div class="flex w-full flex-col gap-3 sm:gap-6">
 					<a
 						href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=131EC2275FD9FCDCFEDF96C462CB51E8141FB7D57FA14DCBD51DBB380C8E63DC"
 						target="_blank"
@@ -298,6 +299,16 @@
 						<img src={oracleLogo} alt="Oracle" class="h-3.5 w-auto shrink-0 sm:h-4" />
 
 						Oracle Cloud Infrastructure Certified Architect Associate
+					</a>
+					<a
+						href="https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-blue-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-blue-400"
+					>
+						<img src={microsoftLogo} alt="Microsoft" class="h-3.5 w-auto shrink-0 sm:h-4" />
+
+						Microsoft Certified: SQL AI Developer Associate
 					</a>
 				</div>
 			</StaggerReveal>
