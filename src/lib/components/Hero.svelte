@@ -10,6 +10,7 @@
 	import dictLogo from '$lib/images/dict-logo.png';
 	import oracleLogo from '$lib/images/oracle-logo.png';
 	import microsoftLogo from '$lib/images/microsoft.webp';
+	import mongoDbLogo from '$lib/images/MongoDB.svg';
 	import googleLogo from '$lib/images/google-g.png';
 	import philippinesFlag from '$lib/images/philippines-flag.svg';
 	import { portal } from '$lib/actions/portal';
@@ -195,7 +196,7 @@
 				</div>
 			</StaggerReveal>
 
-			<StaggerReveal delay={120} duration={700} className="max-w-xl">
+			<StaggerReveal delay={120} duration={700} className="max-w-xl lg:max-w-2xl">
 				<p class="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
 					A Full-Stack Developer in Bogo City, Cebu that builds real world solutions using
 					technologies.
@@ -300,16 +301,28 @@
 
 						Oracle Cloud Infrastructure Certified Architect Associate
 					</a>
-					<a
-						href="https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-blue-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-blue-400"
-					>
-						<img src={microsoftLogo} alt="Microsoft" class="h-3.5 w-auto shrink-0 sm:h-4" />
+					<div class="flex flex-col gap-3 sm:gap-6 lg:flex-row lg:flex-nowrap lg:items-center lg:gap-x-4">
+						<a
+							href="https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-blue-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-blue-400"
+						>
+							<img src={microsoftLogo} alt="Microsoft" class="h-3.5 w-auto shrink-0 sm:h-4" />
 
-						Microsoft Certified: SQL AI Developer Associate
-					</a>
+							Microsoft Certified: SQL AI Developer Associate
+						</a>
+						<a
+							href="https://learn.mongodb.com/c/YxmrFHCyTAKljJjnNP2kRg"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-green-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-green-400"
+						>
+							<img src={mongoDbLogo} alt="MongoDB" class="h-3.5 w-auto shrink-0 sm:h-4" />
+
+							Certified MongoDB Associate Developer
+						</a>
+					</div>
 				</div>
 			</StaggerReveal>
 			<div class="mt-8 hidden lg:block">
