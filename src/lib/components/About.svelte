@@ -37,7 +37,7 @@
 		</p>
 	</StaggerReveal>
 
-	<div class="mt-7 grid gap-7 md:grid-cols-2 md:gap-12">
+	<div class="mt-7">
 		<StaggerReveal delay={90} stagger={90} duration={700}>
 			<h2
 				id="about-heading"
@@ -45,12 +45,6 @@
 			>
 				Building with<br />purpose.
 			</h2>
-		</StaggerReveal>
-		<StaggerReveal delay={150} stagger={90} duration={700}>
-			<p class="max-w-md text-base leading-7 text-slate-600 dark:text-slate-400">
-				I turn real needs into thoughtful web and mobile products. From the first interface to the
-				systems behind it, I focus on making technology useful, reliable, and easy to use.
-			</p>
 		</StaggerReveal>
 	</div>
 

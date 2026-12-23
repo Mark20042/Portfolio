@@ -34,9 +34,102 @@
 	let isCelebrating = $state(false);
 	let celebrationTimeout: ReturnType<typeof setTimeout> | undefined;
 
+	type HeroCredential = {
+		id: string;
+		label: string;
+		shortLabel: string;
+		caption: string;
+		href?: string;
+		action?: 'dict';
+		hoverClass: string;
+	};
+
+	const heroCredentials: HeroCredential[] = [
+		{
+			id: 'github',
+			label: 'Top 116 Most Followed GitHub in',
+			shortLabel: 'Top 116 on GitHub',
+			caption: 'GitHub rank',
+			href: 'https://github.com/gayanvoice/top-github-users/blob/main/markdown/followers/philippines.md',
+			hoverClass: 'hover:text-slate-900 dark:hover:text-white'
+		},
+		{
+			id: 'google',
+			label: '83 Google Cloud Badges',
+			shortLabel: '83 Cloud badges',
+			caption: 'Google Cloud',
+			href: 'https://www.skills.google/public_profiles/d78b6fd0-7c12-4c4d-9646-24856704ea97',
+			hoverClass: 'hover:text-yellow-600 dark:hover:text-yellow-400'
+		},
+		{
+			id: 'react',
+			label: 'Certified Junior React Developer',
+			shortLabel: 'React certified',
+			caption: 'Junior developer',
+			href: 'https://certificates.dev/c/a182214f-2817-44f1-aca5-116ab2b162c1',
+			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400'
+		},
+		{
+			id: 'dict',
+			label: 'DICT Cybersecurity Level 2',
+			shortLabel: 'DICT Level 2',
+			caption: 'Cybersecurity',
+			action: 'dict',
+			hoverClass: 'hover:text-indigo-600 dark:hover:text-indigo-400'
+		},
+		{
+			id: 'datacamp',
+			label: 'AI Engineer for Developers Associate',
+			shortLabel: 'AI Engineer',
+			caption: 'DataCamp',
+			href: 'https://www.datacamp.com/certificate/AIEDA0016778679335',
+			hoverClass: 'hover:text-green-600 dark:hover:text-green-400'
+		},
+		{
+			id: 'oracle-agentic',
+			label: 'Agentic AI Certified Associate',
+			shortLabel: 'Agentic AI',
+			caption: 'Oracle',
+			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=4C1B1866C6AAD8300EAA6949385ECEB2B19B0821AF31C7E356EA9D3113678ABB',
+			hoverClass: 'hover:text-red-600 dark:hover:text-red-400'
+		},
+		{
+			id: 'oracle-oci',
+			label: 'Oracle Cloud Infrastructure Certified Architect Associate',
+			shortLabel: 'Oracle Cloud',
+			caption: 'Architect associate',
+			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=131EC2275FD9FCDCFEDF96C462CB51E8141FB7D57FA14DCBD51DBB380C8E63DC',
+			hoverClass: 'hover:text-red-600 dark:hover:text-red-400'
+		},
+		{
+			id: 'microsoft',
+			label: 'Microsoft Certified: SQL AI Developer Associate',
+			shortLabel: 'SQL AI Dev',
+			caption: 'Microsoft',
+			href: 'https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f',
+			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400'
+		},
+		{
+			id: 'mongodb',
+			label: 'Certified MongoDB Associate Developer',
+			shortLabel: 'MongoDB Dev',
+			caption: 'Associate developer',
+			href: 'https://learn.mongodb.com/c/YxmrFHCyTAKljJjnNP2kRg',
+			hoverClass: 'hover:text-green-600 dark:hover:text-green-400'
+		}
+	];
+
+	const marqueeTop = heroCredentials.slice(0, 5);
+	const marqueeBottom = heroCredentials.slice(5);
+
 	onMount(() => {
 		mounted = true;
-		return () => clearTimeout(celebrationTimeout);
+		const openDict = () => (showDictModal = true);
+		window.addEventListener('open-dict-modal', openDict);
+		return () => {
+			clearTimeout(celebrationTimeout);
+			window.removeEventListener('open-dict-modal', openDict);
+		};
 	});
 
 	async function handleLike(event: MouseEvent) {
@@ -122,11 +215,88 @@
 	</button>
 {/snippet}
 
+{#snippet credentialIcon(id: string)}
+	{#if id === 'github'}
+		<Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+	{:else if id === 'google'}
+		<img src={googleLogo} alt="" class="h-4 w-4 shrink-0 object-contain sm:h-5 sm:w-5" />
+	{:else if id === 'react'}
+		<svg
+			class="h-3.5 w-3.5 shrink-0 text-blue-600 sm:h-4 sm:w-4"
+			viewBox="0 0 34 34"
+			fill="currentColor"
+			xmlns="http://www.w3.org/2000/svg"
+			aria-hidden="true"
+		>
+			<path
+				d="M33.374 18.88a2.03 2.03 0 0 0 0-2.933l-1.496-1.428a2.02 2.02 0 0 1-.546-2.036l.582-1.984a2.03 2.03 0 0 0-1.468-2.542l-2.008-.488a2.03 2.03 0 0 1-1.492-1.49l-.488-2.01a2.027 2.027 0 0 0-2.54-1.466l-1.986.58a2.02 2.02 0 0 1-2.036-.546l-1.428-1.494a2.026 2.026 0 0 0-2.934 0l-1.428 1.494a2.02 2.02 0 0 1-2.036.546l-1.984-.58a2.03 2.03 0 0 0-2.542 1.466l-.488 2.01a2.02 2.02 0 0 1-1.49 1.49l-2.01.488a2.03 2.03 0 0 0-1.468 2.542l.582 1.984a2.02 2.02 0 0 1-.546 2.036L.628 15.947a2.03 2.03 0 0 0 0 2.934l1.496 1.428c.55.524.76 1.31.546 2.036l-.582 1.986a2.03 2.03 0 0 0 1.468 2.54l2.01.488c.736.18 1.312.754 1.49 1.492l.488 2.008a2.03 2.03 0 0 0 2.542 1.468l1.984-.582c.728-.214 1.514 0 2.036.546l1.428 1.496a2.03 2.03 0 0 0 2.934 0l1.428-1.496a2.03 2.03 0 0 1 2.036-.546l1.986.582a2.03 2.03 0 0 0 2.54-1.468l.488-2.008a2.03 2.03 0 0 1 1.492-1.492l2.008-.488a2.03 2.03 0 0 0 1.468-2.54l-.582-1.986a2.02 2.02 0 0 1 .546-2.036zm-17.77 2.389L13.62 23.25l-5.8-5.8 5.8-5.8 1.984 1.984-3.818 3.816zm4.816 1.982-1.984-1.982 3.818-3.818-3.818-3.816 1.984-1.984 5.8 5.8z"
+			/>
+		</svg>
+	{:else if id === 'dict'}
+		<img src={dictLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+	{:else if id === 'datacamp'}
+		<img src={dataCampLogo} alt="" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+	{:else if id === 'oracle-agentic' || id === 'oracle-oci'}
+		<img src={oracleLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+	{:else if id === 'microsoft'}
+		<img src={microsoftLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+	{:else if id === 'mongodb'}
+		<img src={mongoDbLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+	{/if}
+{/snippet}
+
+{#snippet marqueeCell(item: HeroCredential, emphasis: boolean, clone: boolean)}
+	{#if item.action === 'dict'}
+		<button
+			type="button"
+			class="marquee-cell"
+			class:is-emphasis={emphasis}
+			class:is-github={item.id === 'github'}
+			aria-label={item.label}
+			tabindex={clone ? -1 : 0}
+			onclick={() => (showDictModal = true)}
+		>
+			<span class="marquee-logo">{@render credentialIcon(item.id)}</span>
+			<span class="marquee-copy">
+				<span class="marquee-title">{item.shortLabel}</span>
+				<span class="marquee-caption-row">
+					<span class="marquee-caption">{item.caption}</span>
+				</span>
+			</span>
+		</button>
+	{:else}
+		<a
+			href={item.href}
+			target="_blank"
+			rel="noopener noreferrer"
+			class="marquee-cell"
+			class:is-emphasis={emphasis}
+			class:is-github={item.id === 'github'}
+			aria-label={item.label}
+			tabindex={clone ? -1 : undefined}
+		>
+			<span class="marquee-logo">{@render credentialIcon(item.id)}</span>
+			<span class="marquee-copy">
+				<span class="marquee-title">{item.shortLabel}</span>
+				<span class="marquee-caption-row">
+					<span class="marquee-caption">{item.caption}</span>
+					{#if item.id === 'github'}
+						<img src={philippinesFlag} alt="" class="marquee-flag" />
+					{/if}
+				</span>
+			</span>
+		</a>
+	{/if}
+{/snippet}
+
 {#if mounted}
 	<div
 		in:fly={{ y: 40, duration: 1500, delay: 200, easing: cubicOut }}
 		id="intro"
-		class="flex scroll-mt-10 flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-20"
+		class="scroll-mt-10"
+	>
+	<div
+		class="flex flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-20"
 	>
 		<!-- Left Column: Badges & Text -->
 		<div class="mt-2 w-full min-w-0 flex-1 md:mt-0 lg:pt-52 xl:pt-60">
@@ -201,129 +371,51 @@
 					A Full-Stack Developer in Bogo City, Cebu that builds real world solutions using
 					technologies.
 				</p>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+					I turn real needs into thoughtful web and mobile products. From the first interface to the
+					systems behind it, I focus on making technology useful, reliable, and easy to use.
+				</p>
+				<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+					I work across full-stack products, AI features, and secure systems, from the first screen
+					through the services that keep them running.
+				</p>
 			</StaggerReveal>
 
 			<StaggerReveal
 				delay={230}
 				stagger={90}
 				duration={680}
-				className="mt-4 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-6"
+				className="mt-4 hidden flex-wrap items-center gap-3 sm:mt-8 sm:gap-6"
 			>
-				<a
-					href="https://github.com/gayanvoice/top-github-users/blob/main/markdown/followers/philippines.md"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-slate-900 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-white"
-				>
-					<Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-					Top 116 Most Followed GitHub in
-					<img
-						src={philippinesFlag}
-						alt="Philippines Flag"
-						class="h-3 w-[18px] shrink-0 rounded-[1px] object-cover ring-1 ring-black/10 sm:h-3.5 sm:w-[21px] dark:ring-white/15"
-					/>
-				</a>
-				<a
-					href="https://www.skills.google/public_profiles/d78b6fd0-7c12-4c4d-9646-24856704ea97"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-yellow-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-yellow-400"
-				>
-					<img
-						src={googleLogo}
-						alt="Google"
-						class="h-4 w-4 shrink-0 object-contain sm:h-5 sm:w-5"
-					/>
-					83 Google Cloud Badges
-				</a>
-				<div class="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-6">
-					<a
-						href="https://certificates.dev/c/a182214f-2817-44f1-aca5-116ab2b162c1"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-blue-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-blue-400"
-					>
-						<svg
-							class="h-3.5 w-3.5 shrink-0 text-blue-600 sm:h-4 sm:w-4"
-							viewBox="0 0 34 34"
-							fill="currentColor"
-							xmlns="http://www.w3.org/2000/svg"
+				{#each heroCredentials as item (item.id)}
+					{#if item.action === 'dict'}
+						<button
+							type="button"
+							onclick={() => (showDictModal = true)}
+							class="flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
 						>
-							<path
-								d="M33.374 18.88a2.03 2.03 0 0 0 0-2.933l-1.496-1.428a2.02 2.02 0 0 1-.546-2.036l.582-1.984a2.03 2.03 0 0 0-1.468-2.542l-2.008-.488a2.03 2.03 0 0 1-1.492-1.49l-.488-2.01a2.027 2.027 0 0 0-2.54-1.466l-1.986.58a2.02 2.02 0 0 1-2.036-.546l-1.428-1.494a2.026 2.026 0 0 0-2.934 0l-1.428 1.494a2.02 2.02 0 0 1-2.036.546l-1.984-.58a2.03 2.03 0 0 0-2.542 1.466l-.488 2.01a2.02 2.02 0 0 1-1.49 1.49l-2.01.488a2.03 2.03 0 0 0-1.468 2.542l.582 1.984a2.02 2.02 0 0 1-.546 2.036L.628 15.947a2.03 2.03 0 0 0 0 2.934l1.496 1.428c.55.524.76 1.31.546 2.036l-.582 1.986a2.03 2.03 0 0 0 1.468 2.54l2.01.488c.736.18 1.312.754 1.49 1.492l.488 2.008a2.03 2.03 0 0 0 2.542 1.468l1.984-.582c.728-.214 1.514 0 2.036.546l1.428 1.496a2.03 2.03 0 0 0 2.934 0l1.428-1.496a2.03 2.03 0 0 1 2.036-.546l1.986.582a2.03 2.03 0 0 0 2.54-1.468l.488-2.008a2.03 2.03 0 0 1 1.492-1.492l2.008-.488a2.03 2.03 0 0 0 1.468-2.54l-.582-1.986a2.02 2.02 0 0 1 .546-2.036zm-17.77 2.389L13.62 23.25l-5.8-5.8 5.8-5.8 1.984 1.984-3.818 3.816zm4.816 1.982-1.984-1.982 3.818-3.818-3.818-3.816 1.984-1.984 5.8 5.8z"
-							/>
-						</svg>
-						Certified Junior React Developer
-					</a>
-					<button
-						onclick={(e) => {
-							e.preventDefault();
-							showDictModal = true;
-						}}
-						class="flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-indigo-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-indigo-400"
-					>
-						<img src={dictLogo} alt="DICT Logo" class="h-3.5 w-auto shrink-0 sm:h-4" />
-						DICT Cybersecurity Level 2
-					</button>
-				</div>
-
-				<div class="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-					<a
-						href="https://www.datacamp.com/certificate/AIEDA0016778679335"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-green-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-green-400"
-					>
-						<img src={dataCampLogo} alt="DataCamp" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
-
-						AI Engineer for Developers Associate
-					</a>
-					<a
-						href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=4C1B1866C6AAD8300EAA6949385ECEB2B19B0821AF31C7E356EA9D3113678ABB"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-red-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-red-400"
-					>
-						<img src={oracleLogo} alt="Oracle" class="h-3.5 w-auto shrink-0 sm:h-4" />
-
-						Agentic AI Certified Associate
-					</a>
-				</div>
-
-				<div class="flex w-full flex-col gap-3 sm:gap-6">
-					<a
-						href="https://catalog-education.oracle.com/ords/certview/sharebadge?id=131EC2275FD9FCDCFEDF96C462CB51E8141FB7D57FA14DCBD51DBB380C8E63DC"
-						target="_blank"
-						rel="noopener noreferrer"
-						class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-red-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-red-400"
-					>
-						<img src={oracleLogo} alt="Oracle" class="h-3.5 w-auto shrink-0 sm:h-4" />
-
-						Oracle Cloud Infrastructure Certified Architect Associate
-					</a>
-					<div class="flex flex-col gap-3 sm:gap-6 lg:flex-row lg:flex-nowrap lg:items-center lg:gap-x-4">
+							{@render credentialIcon(item.id)}
+							{item.label}
+						</button>
+					{:else}
 						<a
-							href="https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f"
+							href={item.href}
 							target="_blank"
 							rel="noopener noreferrer"
-							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-blue-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-blue-400"
+							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
 						>
-							<img src={microsoftLogo} alt="Microsoft" class="h-3.5 w-auto shrink-0 sm:h-4" />
-
-							Microsoft Certified: SQL AI Developer Associate
+							{@render credentialIcon(item.id)}
+							{item.label}
+							{#if item.id === 'github'}
+								<img
+									src={philippinesFlag}
+									alt="Philippines Flag"
+									class="h-3 w-[18px] shrink-0 rounded-[1px] object-cover ring-1 ring-black/10 sm:h-3.5 sm:w-[21px] dark:ring-white/15"
+								/>
+							{/if}
 						</a>
-						<a
-							href="https://learn.mongodb.com/c/YxmrFHCyTAKljJjnNP2kRg"
-							target="_blank"
-							rel="noopener noreferrer"
-							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 hover:text-green-600 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 dark:hover:text-green-400"
-						>
-							<img src={mongoDbLogo} alt="MongoDB" class="h-3.5 w-auto shrink-0 sm:h-4" />
-
-							Certified MongoDB Associate Developer
-						</a>
-					</div>
-				</div>
+					{/if}
+				{/each}
 			</StaggerReveal>
 			<div class="mt-8 hidden lg:block">
 				<div class="flex flex-wrap items-center gap-3">
@@ -409,6 +501,32 @@
 			{@render codeReactionButton()}
 		</div>
 	</div>
+
+	<div class="credential-marquee mt-8" aria-label="Credentials">
+		<div class="marquee-row">
+			<div class="marquee-track">
+				{#each [0, 1] as copy (copy)}
+					<div class="marquee-group" aria-hidden={copy === 1}>
+						{#each [...marqueeTop, ...marqueeTop] as item, index (`top-${copy}-${index}`)}
+							{@render marqueeCell(item, false, copy === 1 || index >= marqueeTop.length)}
+						{/each}
+					</div>
+				{/each}
+			</div>
+		</div>
+		<div class="marquee-row">
+			<div class="marquee-track is-reverse">
+				{#each [0, 1] as copy (copy)}
+					<div class="marquee-group" aria-hidden={copy === 1}>
+						{#each [...marqueeBottom, ...marqueeBottom, ...marqueeBottom] as item, index (`bottom-${copy}-${index}`)}
+							{@render marqueeCell(item, true, copy === 1 || index >= marqueeBottom.length)}
+						{/each}
+					</div>
+				{/each}
+			</div>
+		</div>
+	</div>
+	</div>
 {/if}
 
 {#if showDictModal}
@@ -485,3 +603,206 @@
 		</div>
 	</div>
 {/if}
+
+<style>
+	.credential-marquee {
+		overflow: hidden;
+		border: 1px solid rgb(226 232 240);
+		border-radius: 1.15rem;
+		background: rgb(255 255 255);
+		mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+	}
+
+	@media (min-width: 1024px) {
+		.credential-marquee {
+			border-right: 0;
+			border-left: 0;
+			border-radius: 0;
+			mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+		}
+	}
+
+	.marquee-row + .marquee-row {
+		border-top: 1px solid rgb(226 232 240);
+	}
+
+	.marquee-track {
+		display: flex;
+		width: max-content;
+		animation: credential-marquee 38s linear infinite;
+	}
+
+	.marquee-track.is-reverse {
+		animation-direction: reverse;
+		animation-duration: 44s;
+	}
+
+	.credential-marquee:hover .marquee-track,
+	.credential-marquee:focus-within .marquee-track {
+		animation-play-state: paused;
+	}
+
+	.marquee-group {
+		display: flex;
+	}
+
+	.marquee-cell {
+		display: flex;
+		width: 214px;
+		flex-shrink: 0;
+		align-items: center;
+		gap: 0.7rem;
+		border-right: 1px solid rgb(226 232 240);
+		padding: 0.95rem 1rem;
+		color: rgb(15 23 42);
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.marquee-cell.is-emphasis {
+		width: 228px;
+		padding-top: 1.05rem;
+		padding-bottom: 1.05rem;
+	}
+
+	.marquee-cell.is-github {
+		width: 248px;
+	}
+
+	@media (min-width: 1024px) {
+		.marquee-cell {
+			width: 240px;
+			gap: 0.85rem;
+			padding: 1.15rem 1.35rem;
+		}
+
+		.marquee-cell.is-emphasis {
+			width: 260px;
+			padding-top: 1.35rem;
+			padding-bottom: 1.35rem;
+		}
+
+		.marquee-cell.is-github {
+			width: 268px;
+		}
+	}
+
+	.marquee-logo {
+		display: flex;
+		height: 1.5rem;
+		width: 1.5rem;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.marquee-copy {
+		display: flex;
+		min-width: 0;
+		flex: 1;
+		flex-direction: column;
+		gap: 0.22rem;
+	}
+
+	.marquee-title {
+		font-size: 0.92rem;
+		font-weight: 650;
+		letter-spacing: -0.02em;
+		line-height: 1.2;
+		white-space: nowrap;
+	}
+
+	.marquee-caption-row {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.marquee-cell.is-emphasis .marquee-title {
+		font-size: 1.05rem;
+		font-weight: 700;
+		letter-spacing: -0.04em;
+	}
+
+	@media (min-width: 1024px) {
+		.marquee-cell.is-emphasis .marquee-title {
+			font-size: 1.35rem;
+		}
+	}
+
+	.marquee-caption {
+		font-size: 0.62rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: rgb(100 116 139);
+		white-space: nowrap;
+	}
+
+	@media (min-width: 1024px) {
+		.marquee-caption {
+			font-size: 0.68rem;
+			letter-spacing: 0.14em;
+		}
+	}
+
+	.marquee-flag {
+		height: 0.78rem;
+		width: 1.15rem;
+		flex-shrink: 0;
+		border-radius: 2px;
+		object-fit: cover;
+		box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12);
+	}
+
+	.marquee-cell:hover .marquee-title,
+	.marquee-cell:focus-visible .marquee-title {
+		color: rgb(2 132 199);
+	}
+
+	.marquee-cell:focus-visible {
+		outline: 2px solid rgb(14 165 233);
+		outline-offset: -2px;
+	}
+
+	:global(.dark) .credential-marquee,
+	:global(.dark) .marquee-row + .marquee-row,
+	:global(.dark) .marquee-cell {
+		border-color: rgb(255 255 255 / 0.1);
+	}
+
+	:global(.dark) .credential-marquee {
+		background: #0a0a0a;
+	}
+
+	:global(.dark) .marquee-flag {
+		box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16);
+	}
+
+	:global(.dark) .marquee-cell {
+		color: white;
+	}
+
+	:global(.dark) .marquee-caption {
+		color: rgb(148 163 184);
+	}
+
+	@keyframes credential-marquee {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.marquee-track {
+			animation: none;
+		}
+
+		.credential-marquee {
+			mask-image: none;
+		}
+	}
+</style>
