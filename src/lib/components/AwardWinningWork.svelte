@@ -374,8 +374,8 @@
 	.aw-medal {
 		position: absolute;
 		top: 0;
-		right: 0.9rem;
-		width: 5.2rem;
+		right: 0.8rem;
+		width: 4.1rem;
 		pointer-events: none;
 		transform: translateZ(34px);
 		filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.3));
@@ -595,8 +595,8 @@
 		}
 
 		.aw-medal {
-			right: 1.1rem;
-			width: 6.4rem;
+			right: 1rem;
+			width: 4.9rem;
 		}
 	}
 
