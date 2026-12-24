@@ -28,6 +28,42 @@
 		}
 	];
 
+	const palettes = [
+		{
+			top: ['#7dd3fc', '#c4b5fd'],
+			left: ['#0ea5e9', '#6366f1'],
+			right: ['#075985', '#4338ca'],
+			glow: '56 189 248',
+			line: ['#0284c7', '#6366f1']
+		},
+		{
+			top: ['#86efac', '#6ee7b7'],
+			left: ['#10b981', '#0d9488'],
+			right: ['#065f46', '#115e59'],
+			glow: '52 211 153',
+			line: ['#059669', '#0d9488']
+		},
+		{
+			top: ['#fdba74', '#fcd34d'],
+			left: ['#f59e0b', '#f97316'],
+			right: ['#b45309', '#9a3412'],
+			glow: '251 191 36',
+			line: ['#d97706', '#ea580c']
+		},
+		{
+			top: ['#fda4af', '#fecdd3'],
+			left: ['#f43f5e', '#e11d48'],
+			right: ['#9f1239', '#881337'],
+			glow: '244 63 94',
+			line: ['#e11d48', '#be123c']
+		}
+	];
+
+	function paletteVars(i: number) {
+		const p = palettes[i % palettes.length];
+		return `--cube-top-1:${p.top[0]}; --cube-top-2:${p.top[1]}; --cube-left-1:${p.left[0]}; --cube-left-2:${p.left[1]}; --cube-right-1:${p.right[0]}; --cube-right-2:${p.right[1]}; --cube-glow:${p.glow}; --line-a:${p.line[0]}; --line-b:${p.line[1]};`;
+	}
+
 	type V3 = [number, number, number];
 
 	const FIT = 0.866;
@@ -231,18 +267,6 @@
 						aria-label="3D isometric staircase of four blocks. Each block lights up as its layer scrolls into view."
 					>
 						<defs>
-							<linearGradient id="about-cube-top" x1="0" y1="0" x2="1" y2="1">
-								<stop offset="0" style="stop-color: var(--cube-top-1)" />
-								<stop offset="1" style="stop-color: var(--cube-top-2)" />
-							</linearGradient>
-							<linearGradient id="about-cube-left" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" style="stop-color: var(--cube-left-1)" />
-								<stop offset="1" style="stop-color: var(--cube-left-2)" />
-							</linearGradient>
-							<linearGradient id="about-cube-right" x1="0" y1="0" x2="0" y2="1">
-								<stop offset="0" style="stop-color: var(--cube-right-1)" />
-								<stop offset="1" style="stop-color: var(--cube-right-2)" />
-							</linearGradient>
 							<radialGradient id="about-cube-glow" cx="0.5" cy="0.5" r="0.5">
 								<stop offset="0" class="glow-stop-a" />
 								<stop offset="1" class="glow-stop-b" />
@@ -265,17 +289,43 @@
 							<g
 								class="cube-col"
 								class:is-on={raw >= 1}
-								style={`--i:${i}; --fill:${eased.toFixed(3)};`}
+								style={`--i:${i}; --fill:${eased.toFixed(3)}; ${paletteVars(i)}`}
 							>
+								<defs>
+									<linearGradient id={`about-top-${i}`} x1="0" y1="0" x2="1" y2="1">
+										<stop offset="0" style="stop-color: var(--cube-top-1)" />
+										<stop offset="1" style="stop-color: var(--cube-top-2)" />
+									</linearGradient>
+									<linearGradient id={`about-left-${i}`} x1="0" y1="0" x2="0" y2="1">
+										<stop offset="0" style="stop-color: var(--cube-left-1)" />
+										<stop offset="1" style="stop-color: var(--cube-left-2)" />
+									</linearGradient>
+									<linearGradient id={`about-right-${i}`} x1="0" y1="0" x2="0" y2="1">
+										<stop offset="0" style="stop-color: var(--cube-right-1)" />
+										<stop offset="1" style="stop-color: var(--cube-right-2)" />
+									</linearGradient>
+								</defs>
 								<g class="cube-base">
 									<polygon class="face face-off" points={step.left}></polygon>
 									<polygon class="face face-off" points={step.right}></polygon>
 									<polygon class="face face-off" points={step.top}></polygon>
 								</g>
 								<g class="cube-lit">
-									<polygon class="face face-g-left" points={step.left}></polygon>
-									<polygon class="face face-g-right" points={step.right}></polygon>
-									<polygon class="face face-g-top" points={step.top}></polygon>
+									<polygon
+										class="face face-g-left"
+										points={step.left}
+										fill={`url(#about-left-${i})`}
+									></polygon>
+									<polygon
+										class="face face-g-right"
+										points={step.right}
+										fill={`url(#about-right-${i})`}
+									></polygon>
+									<polygon
+										class="face face-g-top"
+										points={step.top}
+										fill={`url(#about-top-${i})`}
+									></polygon>
 								</g>
 							</g>
 						{/each}
@@ -294,19 +344,45 @@
 					class="stack-step"
 					class:is-on={fill >= 1}
 					class:is-current={i === activeIndex}
-					style={`--i:${i}; --fill:${eased.toFixed(3)};`}
+					style={`--i:${i}; --fill:${eased.toFixed(3)}; ${paletteVars(i)}`}
 				>
 					<span class="step-cube" aria-hidden="true">
 						<svg viewBox="0 0 36 44">
+							<defs>
+								<linearGradient id={`mini-top-${i}`} x1="0" y1="0" x2="1" y2="1">
+									<stop offset="0" style="stop-color: var(--cube-top-1)" />
+									<stop offset="1" style="stop-color: var(--cube-top-2)" />
+								</linearGradient>
+								<linearGradient id={`mini-left-${i}`} x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0" style="stop-color: var(--cube-left-1)" />
+									<stop offset="1" style="stop-color: var(--cube-left-2)" />
+								</linearGradient>
+								<linearGradient id={`mini-right-${i}`} x1="0" y1="0" x2="0" y2="1">
+									<stop offset="0" style="stop-color: var(--cube-right-1)" />
+									<stop offset="1" style="stop-color: var(--cube-right-2)" />
+								</linearGradient>
+							</defs>
 							<g class="cube-base">
 								<polygon class="face face-off" points={miniCube.left}></polygon>
 								<polygon class="face face-off" points={miniCube.right}></polygon>
 								<polygon class="face face-off" points={miniCube.top}></polygon>
 							</g>
 							<g class="cube-lit">
-								<polygon class="face face-g-left" points={miniCube.left}></polygon>
-								<polygon class="face face-g-right" points={miniCube.right}></polygon>
-								<polygon class="face face-g-top" points={miniCube.top}></polygon>
+								<polygon
+									class="face face-g-left"
+									points={miniCube.left}
+									fill={`url(#mini-left-${i})`}
+								></polygon>
+								<polygon
+									class="face face-g-right"
+									points={miniCube.right}
+									fill={`url(#mini-right-${i})`}
+								></polygon>
+								<polygon
+									class="face face-g-top"
+									points={miniCube.top}
+									fill={`url(#mini-top-${i})`}
+								></polygon>
 							</g>
 						</svg>
 					</span>
@@ -453,18 +529,9 @@
 		stroke: var(--cube-off-edge);
 	}
 
-	.face-g-top {
-		fill: url(#about-cube-top);
-		stroke: var(--cube-edge);
-	}
-
-	.face-g-left {
-		fill: url(#about-cube-left);
-		stroke: var(--cube-edge);
-	}
-
+	.face-g-top,
+	.face-g-left,
 	.face-g-right {
-		fill: url(#about-cube-right);
 		stroke: var(--cube-edge);
 	}
 
@@ -484,19 +551,19 @@
 	}
 
 	.cube-col.is-on .cube-lit {
-		filter: drop-shadow(0 0 10px rgb(56 189 248 / 0.45));
+		filter: drop-shadow(0 0 10px rgb(var(--cube-glow, 56 189 248) / 0.45));
 		animation: cube-flash 900ms ease-out;
 	}
 
 	@keyframes cube-flash {
 		0% {
-			filter: drop-shadow(0 0 0 rgb(56 189 248 / 0));
+			filter: drop-shadow(0 0 0 rgb(var(--cube-glow, 56 189 248) / 0));
 		}
 		45% {
-			filter: drop-shadow(0 0 20px rgb(56 189 248 / 0.75));
+			filter: drop-shadow(0 0 20px rgb(var(--cube-glow, 56 189 248) / 0.75));
 		}
 		100% {
-			filter: drop-shadow(0 0 10px rgb(56 189 248 / 0.45));
+			filter: drop-shadow(0 0 10px rgb(var(--cube-glow, 56 189 248) / 0.45));
 		}
 	}
 
@@ -592,7 +659,7 @@
 		left: 0;
 		height: 2px;
 		width: calc(var(--fill, 0) * 100%);
-		background: linear-gradient(90deg, #0284c7, #06b6d4 55%, #6366f1);
+		background: linear-gradient(90deg, var(--line-a, #0284c7), var(--line-b, #6366f1));
 		transition: width 140ms linear;
 	}
 
@@ -616,7 +683,7 @@
 	}
 
 	.is-on .step-cube .cube-lit {
-		filter: drop-shadow(0 4px 10px rgb(56 189 248 / 0.45));
+		filter: drop-shadow(0 4px 10px rgb(var(--cube-glow, 56 189 248) / 0.45));
 	}
 
 	.step-copy {

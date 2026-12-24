@@ -1504,8 +1504,14 @@
 			grid-column: 1;
 			grid-row: 2;
 			justify-self: stretch;
-			max-width: none;
+			width: auto;
+			max-width: 22rem;
 			margin: 1.1rem 0 0 2.25rem;
+		}
+
+		.step-media.is-seal,
+		.snake-row.is-reverse .step-media.is-seal {
+			max-width: 7.5rem;
 		}
 
 		.step-rail {

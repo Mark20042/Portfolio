@@ -13,7 +13,7 @@
 
 	<Reveal delay={80}><About /></Reveal>
 	<Reveal delay={120}><Education /></Reveal>
-	<Reveal delay={200}><Projects /></Reveal>
+	<Projects />
 	<Reveal delay={260}><Game /></Reveal>
 	<Reveal delay={320}><Achievements /></Reveal>
 </div>
