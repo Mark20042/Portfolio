@@ -57,8 +57,8 @@
 		},
 		{
 			id: 'google',
-			label: '83 Google Cloud Badges',
-			shortLabel: '83 Cloud badges',
+			label: '85 Google Cloud Badges',
+			shortLabel: '85 Cloud Skills Badges',
 			caption: 'Google',
 			href: 'https://www.skills.google/public_profiles/d78b6fd0-7c12-4c4d-9646-24856704ea97',
 			hoverClass: 'hover:text-yellow-600 dark:hover:text-yellow-400',
@@ -67,7 +67,7 @@
 		{
 			id: 'react',
 			label: 'Certified Junior React Developer',
-			shortLabel: 'React Certified',
+			shortLabel: 'Certified React Developer',
 			caption: 'Certificates.dev',
 			href: 'https://certificates.dev/c/a182214f-2817-44f1-aca5-116ab2b162c1',
 			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400',
@@ -337,9 +337,9 @@
 		id="intro"
 		class="scroll-mt-10"
 	>
-		<div class="flex flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-20">
+		<div class="flex flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-14">
 			<!-- Left Column: Badges & Text -->
-			<div class="mt-2 w-full min-w-0 flex-1 md:mt-0 lg:pt-52 xl:pt-60">
+			<div class="mt-2 w-full min-w-0 flex-1 md:mt-0 lg:pt-44 xl:pt-52">
 				<div class="mb-7 hidden lg:block">
 					<h1
 						class="font-mono text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.055em] text-slate-900 dark:text-white"
@@ -525,7 +525,7 @@
 
 			<!-- Right Column: Big Profile Image (Desktop Only) -->
 			<div
-				class="relative hidden h-64 w-56 shrink-0 md:block lg:mt-48 lg:h-[360px] lg:w-[250px] xl:mt-56 xl:h-[400px] xl:w-[270px]"
+				class="relative hidden h-64 w-56 shrink-0 md:block lg:mt-40 lg:h-[360px] lg:w-[250px] xl:mt-48 xl:h-[400px] xl:w-[270px]"
 			>
 				<div class="relative z-10 h-full w-full overflow-hidden rounded-3xl">
 					<img
@@ -630,19 +630,26 @@
 <style>
 	.credential-marquee {
 		overflow: hidden;
-		border: 1px solid rgb(226 232 240);
-		border-radius: 1.15rem;
+		border-top: 1px solid rgb(226 232 240);
+		border-bottom: 1px solid rgb(226 232 240);
 		background: rgb(255 255 255);
 	}
 
 	:global(.cred-grid) {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 1px;
-		background: rgb(226 232 240);
+		background: transparent;
 	}
 
 	@media (max-width: 639px) {
+		.marquee-cell:nth-child(odd):not(:last-child) {
+			border-right: 1px solid rgb(226 232 240);
+		}
+
+		.marquee-cell:not(:last-child) {
+			border-bottom: 1px solid rgb(226 232 240);
+		}
+
 		.marquee-cell:last-child:nth-child(odd) {
 			grid-column: 1 / -1;
 		}
@@ -652,13 +659,13 @@
 		:global(.cred-grid) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-	}
 
-	@media (min-width: 1024px) {
-		.credential-marquee {
-			border-right: 0;
-			border-left: 0;
-			border-radius: 0;
+		.marquee-cell:not(:nth-child(3n)) {
+			border-right: 1px solid rgb(226 232 240);
+		}
+
+		.marquee-cell:nth-child(-n + 6) {
+			border-bottom: 1px solid rgb(226 232 240);
 		}
 	}
 
@@ -911,11 +918,8 @@
 		background: #0a0a0a;
 	}
 
-	:global(.dark .cred-grid) {
-		background: rgb(255 255 255 / 0.1);
-	}
-
 	:global(.dark) .marquee-cell {
+		border-color: rgb(255 255 255 / 0.1);
 		background: #0a0a0a;
 		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
 	}
