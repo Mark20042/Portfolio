@@ -50,7 +50,7 @@
 			id: 'github',
 			label: 'Top 116 Most Followed GitHub in',
 			shortLabel: 'Top 116 on GitHub',
-			caption: 'GitHub rank',
+			caption: 'GitHub',
 			href: 'https://github.com/gayanvoice/top-github-users/blob/main/markdown/followers/philippines.md',
 			hoverClass: 'hover:text-slate-900 dark:hover:text-white',
 			tint: '125 140 160'
@@ -59,7 +59,7 @@
 			id: 'google',
 			label: '83 Google Cloud Badges',
 			shortLabel: '83 Cloud badges',
-			caption: 'Google Cloud',
+			caption: 'Google',
 			href: 'https://www.skills.google/public_profiles/d78b6fd0-7c12-4c4d-9646-24856704ea97',
 			hoverClass: 'hover:text-yellow-600 dark:hover:text-yellow-400',
 			tint: '214 148 12'
@@ -67,8 +67,8 @@
 		{
 			id: 'react',
 			label: 'Certified Junior React Developer',
-			shortLabel: 'React certified',
-			caption: 'Junior developer',
+			shortLabel: 'React Certified',
+			caption: 'Certificates.dev',
 			href: 'https://certificates.dev/c/a182214f-2817-44f1-aca5-116ab2b162c1',
 			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400',
 			tint: '37 99 235'
@@ -76,8 +76,8 @@
 		{
 			id: 'dict',
 			label: 'DICT Cybersecurity Level 2',
-			shortLabel: 'DICT Level 2',
-			caption: 'Cybersecurity',
+			shortLabel: 'Cybersecurity Level 2',
+			caption: 'DICT',
 			action: 'dict',
 			hoverClass: 'hover:text-indigo-600 dark:hover:text-indigo-400',
 			tint: '99 102 241'
@@ -94,7 +94,7 @@
 		{
 			id: 'oracle-agentic',
 			label: 'Agentic AI Certified Associate',
-			shortLabel: 'Agentic AI',
+			shortLabel: 'Agentic AI Associate',
 			caption: 'Oracle',
 			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=4C1B1866C6AAD8300EAA6949385ECEB2B19B0821AF31C7E356EA9D3113678ABB',
 			hoverClass: 'hover:text-red-600 dark:hover:text-red-400',
@@ -103,8 +103,8 @@
 		{
 			id: 'oracle-oci',
 			label: 'Oracle Cloud Infrastructure Certified Architect Associate',
-			shortLabel: 'Oracle Cloud',
-			caption: 'Architect associate',
+			shortLabel: 'Cloud Architect Associate',
+			caption: 'Oracle',
 			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=131EC2275FD9FCDCFEDF96C462CB51E8141FB7D57FA14DCBD51DBB380C8E63DC',
 			hoverClass: 'hover:text-red-600 dark:hover:text-red-400',
 			tint: '220 38 38'
@@ -112,7 +112,7 @@
 		{
 			id: 'microsoft',
 			label: 'Microsoft Certified: SQL AI Developer Associate',
-			shortLabel: 'SQL AI Dev',
+			shortLabel: 'SQL AI Developer Associate',
 			caption: 'Microsoft',
 			href: 'https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f',
 			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400',
@@ -121,8 +121,8 @@
 		{
 			id: 'mongodb',
 			label: 'Certified MongoDB Associate Developer',
-			shortLabel: 'MongoDB Dev',
-			caption: 'Associate developer',
+			shortLabel: 'Associate Developer',
+			caption: 'MongoDB',
 			href: 'https://learn.mongodb.com/c/YxmrFHCyTAKljJjnNP2kRg',
 			hoverClass: 'hover:text-green-600 dark:hover:text-green-400',
 			tint: '22 163 74'
@@ -136,8 +136,14 @@
 		if (event.pointerType === 'touch' || reducedMotion()) return;
 		const el = event.currentTarget as HTMLElement;
 		const rect = el.getBoundingClientRect();
-		el.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-		el.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+		el.style.setProperty(
+			'--mx',
+			`${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`
+		);
+		el.style.setProperty(
+			'--my',
+			`${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`
+		);
 	}
 
 	onMount(() => {
@@ -331,142 +337,175 @@
 		id="intro"
 		class="scroll-mt-10"
 	>
-	<div
-		class="flex flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-20"
-	>
-		<!-- Left Column: Badges & Text -->
-		<div class="mt-2 w-full min-w-0 flex-1 md:mt-0 lg:pt-52 xl:pt-60">
-			<div class="mb-7 hidden lg:block">
-				<h1
-					class="font-mono text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.055em] text-slate-900 dark:text-white"
-				>
-					<span class="block whitespace-nowrap">Mark Joseph Potot</span>
-				</h1>
-			</div>
-
-			<div
-				class="group relative mb-6 h-48 w-44 shrink-0 cursor-pointer perspective-[1000px] md:hidden"
-			>
-				<div
-					class="absolute inset-0 scale-90 rounded-3xl bg-gradient-to-tr from-sky-500 via-purple-500 to-blue-500 opacity-60 blur-2xl dark:opacity-40"
-				></div>
-
-				<div class="relative z-10 h-full w-full overflow-hidden rounded-3xl">
-					<img
-						src={myImage}
-						alt="Mark Joseph Potot"
-						width="800"
-						height="800"
-						fetchpriority="high"
-						decoding="sync"
-						class="h-full w-full object-cover object-top brightness-100 contrast-100 drop-shadow-[0_20px_25px_rgba(236,72,153,0.4)] grayscale-0"
-					/>
-				</div>
-				{@render codeReactionButton()}
-			</div>
-
-			<!-- Hero Text -->
-			<StaggerReveal delay={30} stagger={70} duration={720} className="lg:hidden">
-				<h1
-					class="mb-2 flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white"
-				>
-					Mark Joseph Potot
-					<svg
-						class="h-5 w-5 fill-blue-500 text-blue-500"
-						xmlns="http://www.w3.org/2000/svg"
-						viewBox="0 0 24 24"
-						fill="none"
-						stroke="currentColor"
-						stroke-width="2"
-						stroke-linecap="round"
-						stroke-linejoin="round"
-						><path
-							d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
-						/><path d="m9 12 2 2 4-4" stroke="white" stroke-width="3" /></svg
+		<div class="flex flex-col items-start justify-between gap-8 md:flex-row lg:gap-10 lg:pt-20">
+			<!-- Left Column: Badges & Text -->
+			<div class="mt-2 w-full min-w-0 flex-1 md:mt-0 lg:pt-52 xl:pt-60">
+				<div class="mb-7 hidden lg:block">
+					<h1
+						class="font-mono text-[clamp(2.25rem,3.8vw,3.5rem)] leading-[1.05] font-bold tracking-[-0.055em] text-slate-900 dark:text-white"
 					>
-				</h1>
-
-				<div
-					class="mb-3 flex items-center gap-1.5 text-sm font-medium text-slate-700 sm:text-base dark:text-slate-300"
-				>
-					<MapPin class="h-4 w-4 text-slate-600 dark:text-slate-400" />
-					Cayang Bogo City, Cebu, Philippines
+						<span class="block whitespace-nowrap">Mark Joseph Potot</span>
+					</h1>
 				</div>
 
 				<div
-					class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-900 sm:gap-2 sm:text-sm md:text-base dark:text-white"
+					class="group relative mb-6 h-48 w-44 shrink-0 cursor-pointer perspective-[1000px] md:hidden"
 				>
-					Software Developer <span class="font-light text-slate-300 dark:text-slate-600">\</span>
-					AI Developer
-					<span class="font-light text-slate-300 dark:text-slate-600">\</span> Cybersecurity
+					<div
+						class="absolute inset-0 scale-90 rounded-3xl bg-gradient-to-tr from-sky-500 via-purple-500 to-blue-500 opacity-60 blur-2xl dark:opacity-40"
+					></div>
+
+					<div class="relative z-10 h-full w-full overflow-hidden rounded-3xl">
+						<img
+							src={myImage}
+							alt="Mark Joseph Potot"
+							width="800"
+							height="800"
+							fetchpriority="high"
+							decoding="sync"
+							class="h-full w-full object-cover object-top brightness-100 contrast-100 drop-shadow-[0_20px_25px_rgba(236,72,153,0.4)] grayscale-0"
+						/>
+					</div>
+					{@render codeReactionButton()}
 				</div>
-			</StaggerReveal>
 
-			<StaggerReveal delay={120} duration={700} className="max-w-xl lg:max-w-2xl">
-				<p class="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-					A Full-Stack Developer in Bogo City, Cebu that builds real world solutions using
-					technologies.
-				</p>
-				<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-					I turn real needs into thoughtful web and mobile products. From the first interface to the
-					systems behind it, I focus on making technology useful, reliable, and easy to use.
-				</p>
-				<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
-					I work across full-stack products, AI features, and secure systems, from the first screen
-					through the services that keep them running.
-				</p>
-			</StaggerReveal>
-
-			<StaggerReveal
-				delay={230}
-				stagger={90}
-				duration={680}
-				className="mt-4 hidden flex-wrap items-center gap-3 sm:mt-8 sm:gap-6"
-			>
-				{#each heroCredentials as item (item.id)}
-					{#if item.action === 'dict'}
-						<button
-							type="button"
-							onclick={() => (showDictModal = true)}
-							class="flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
+				<!-- Hero Text -->
+				<StaggerReveal delay={30} stagger={70} duration={720} className="lg:hidden">
+					<h1
+						class="mb-2 flex flex-wrap items-center gap-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-white"
+					>
+						Mark Joseph Potot
+						<svg
+							class="h-5 w-5 fill-blue-500 text-blue-500"
+							xmlns="http://www.w3.org/2000/svg"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							><path
+								d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"
+							/><path d="m9 12 2 2 4-4" stroke="white" stroke-width="3" /></svg
 						>
-							{@render credentialIcon(item.id)}
-							{item.label}
-						</button>
-					{:else}
+					</h1>
+
+					<div
+						class="mb-3 flex items-center gap-1.5 text-sm font-medium text-slate-700 sm:text-base dark:text-slate-300"
+					>
+						<MapPin class="h-4 w-4 text-slate-600 dark:text-slate-400" />
+						Cayang Bogo City, Cebu, Philippines
+					</div>
+
+					<div
+						class="mb-6 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-900 sm:gap-2 sm:text-sm md:text-base dark:text-white"
+					>
+						Software Developer <span class="font-light text-slate-300 dark:text-slate-600">\</span>
+						AI Developer
+						<span class="font-light text-slate-300 dark:text-slate-600">\</span> Cybersecurity
+					</div>
+				</StaggerReveal>
+
+				<StaggerReveal delay={120} duration={700} className="max-w-xl lg:max-w-2xl">
+					<p class="text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+						A Full-Stack Developer in Bogo City, Cebu that builds real world solutions using
+						technologies.
+					</p>
+					<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+						I turn real needs into thoughtful web and mobile products. From the first interface to
+						the systems behind it, I focus on making technology useful, reliable, and easy to use.
+					</p>
+					<p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+						I work across full-stack products, AI features, and secure systems, from the first
+						screen through the services that keep them running.
+					</p>
+				</StaggerReveal>
+
+				<StaggerReveal
+					delay={230}
+					stagger={90}
+					duration={680}
+					className="mt-4 hidden flex-wrap items-center gap-3 sm:mt-8 sm:gap-6"
+				>
+					{#each heroCredentials as item (item.id)}
+						{#if item.action === 'dict'}
+							<button
+								type="button"
+								onclick={() => (showDictModal = true)}
+								class="flex shrink-0 cursor-pointer items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
+							>
+								{@render credentialIcon(item.id)}
+								{item.label}
+							</button>
+						{:else}
+							<a
+								href={item.href}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
+							>
+								{@render credentialIcon(item.id)}
+								{item.label}
+								{#if item.id === 'github'}
+									<img
+										src={philippinesFlag}
+										alt="Philippines Flag"
+										class="h-3 w-[18px] shrink-0 rounded-[1px] object-cover ring-1 ring-black/10 sm:h-3.5 sm:w-[21px] dark:ring-white/15"
+									/>
+								{/if}
+							</a>
+						{/if}
+					{/each}
+				</StaggerReveal>
+				<div class="mt-8 hidden lg:block">
+					<div class="flex flex-wrap items-center gap-3">
 						<a
-							href={item.href}
+							href="#projects"
+							class="inline-flex items-center rounded-lg bg-slate-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-sky-600 dark:bg-white dark:text-slate-900 dark:hover:bg-sky-200"
+							>Selected Works</a
+						>
+						<a
+							href="mailto:mark.potot2004@gmail.com"
+							class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-xs font-semibold tracking-wide text-slate-900 uppercase transition-colors hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-white dark:hover:text-sky-400"
+							>Say Hello <Hand size={16} class="-rotate-25" aria-hidden="true" /></a
+						>
+					</div>
+					<div class="mt-6 flex flex-wrap items-center gap-6">
+						<a
+							href="https://github.com/Mark20042"
 							target="_blank"
 							rel="noopener noreferrer"
-							class="flex shrink-0 items-center gap-1.5 text-[11px] font-bold whitespace-normal text-slate-700 sm:text-sm sm:whitespace-nowrap dark:text-slate-300 {item.hoverClass}"
+							class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400"
+							><Github size={15} aria-hidden="true" /> GitHub</a
 						>
-							{@render credentialIcon(item.id)}
-							{item.label}
-							{#if item.id === 'github'}
-								<img
-									src={philippinesFlag}
-									alt="Philippines Flag"
-									class="h-3 w-[18px] shrink-0 rounded-[1px] object-cover ring-1 ring-black/10 sm:h-3.5 sm:w-[21px] dark:ring-white/15"
-								/>
-							{/if}
-						</a>
-					{/if}
-				{/each}
-			</StaggerReveal>
-			<div class="mt-8 hidden lg:block">
-				<div class="flex flex-wrap items-center gap-3">
+						<a
+							href="https://www.linkedin.com/in/mark-joseph-potot-b0a471369"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400"
+							><Linkedin size={15} aria-hidden="true" /> LinkedIn</a
+						>
+					</div>
+				</div>
+
+				<StaggerReveal
+					delay={290}
+					stagger={100}
+					duration={650}
+					className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5 lg:hidden"
+				>
 					<a
 						href="#projects"
-						class="inline-flex items-center rounded-lg bg-slate-900 px-5 py-3 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-sky-600 dark:bg-white dark:text-slate-900 dark:hover:bg-sky-200"
+						class="inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-sky-600 dark:bg-white dark:text-slate-900 dark:hover:bg-sky-200"
 						>Selected Works</a
 					>
 					<a
 						href="mailto:mark.potot2004@gmail.com"
-						class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-xs font-semibold tracking-wide text-slate-900 uppercase transition-colors hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-white dark:hover:text-sky-400"
+						class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 uppercase transition-colors hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-white dark:hover:text-sky-400"
 						>Say Hello <Hand size={16} class="-rotate-25" aria-hidden="true" /></a
 					>
-				</div>
-				<div class="mt-6 flex flex-wrap items-center gap-6">
+				</StaggerReveal>
+				<div class="mt-5 flex flex-wrap items-center gap-6 lg:hidden">
 					<a
 						href="https://github.com/Mark20042"
 						target="_blank"
@@ -484,67 +523,32 @@
 				</div>
 			</div>
 
-			<StaggerReveal
-				delay={290}
-				stagger={100}
-				duration={650}
-				className="mt-4 flex flex-wrap items-center gap-3 sm:mt-5 lg:hidden"
+			<!-- Right Column: Big Profile Image (Desktop Only) -->
+			<div
+				class="relative hidden h-64 w-56 shrink-0 md:block lg:mt-48 lg:h-[360px] lg:w-[250px] xl:mt-56 xl:h-[400px] xl:w-[270px]"
 			>
-				<a
-					href="#projects"
-					class="inline-flex items-center rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold tracking-wide text-white uppercase transition-colors hover:bg-sky-600 dark:bg-white dark:text-slate-900 dark:hover:bg-sky-200"
-					>Selected Works</a
-				>
-				<a
-					href="mailto:mark.potot2004@gmail.com"
-					class="inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-xs font-semibold tracking-wide text-slate-900 uppercase transition-colors hover:border-sky-500 hover:text-sky-600 dark:border-slate-700 dark:text-white dark:hover:text-sky-400"
-					>Say Hello <Hand size={16} class="-rotate-25" aria-hidden="true" /></a
-				>
+				<div class="relative z-10 h-full w-full overflow-hidden rounded-3xl">
+					<img
+						src={myImage}
+						alt="Mark Joseph Potot"
+						width="800"
+						height="800"
+						fetchpriority="high"
+						decoding="sync"
+						class="h-full w-full object-cover object-top"
+					/>
+				</div>
+				{@render codeReactionButton()}
+			</div>
+		</div>
+
+		<div class="credential-marquee mt-8" aria-label="Credentials">
+			<StaggerReveal className="cred-grid" delay={0} stagger={55} duration={650} distance={18}>
+				{#each heroCredentials as item (item.id)}
+					{@render credentialCell(item)}
+				{/each}
 			</StaggerReveal>
-			<div class="mt-5 flex flex-wrap items-center gap-6 lg:hidden">
-				<a
-					href="https://github.com/Mark20042"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400"
-					><Github size={15} aria-hidden="true" /> GitHub</a
-				>
-				<a
-					href="https://www.linkedin.com/in/mark-joseph-potot-b0a471369"
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-slate-500 uppercase transition-colors hover:text-sky-600 dark:text-slate-400 dark:hover:text-sky-400"
-					><Linkedin size={15} aria-hidden="true" /> LinkedIn</a
-				>
-			</div>
 		</div>
-
-		<!-- Right Column: Big Profile Image (Desktop Only) -->
-		<div
-			class="relative hidden h-64 w-56 shrink-0 md:block lg:mt-48 lg:h-[360px] lg:w-[250px] xl:mt-56 xl:h-[400px] xl:w-[270px]"
-		>
-			<div class="relative z-10 h-full w-full overflow-hidden rounded-3xl">
-				<img
-					src={myImage}
-					alt="Mark Joseph Potot"
-					width="800"
-					height="800"
-					fetchpriority="high"
-					decoding="sync"
-					class="h-full w-full object-cover object-top"
-				/>
-			</div>
-			{@render codeReactionButton()}
-		</div>
-	</div>
-
-	<div class="credential-marquee mt-8" aria-label="Credentials">
-		<StaggerReveal className="cred-grid" delay={0} stagger={55} duration={650} distance={18}>
-			{#each heroCredentials as item (item.id)}
-				{@render credentialCell(item)}
-			{/each}
-		</StaggerReveal>
-	</div>
 	</div>
 {/if}
 
@@ -947,6 +951,4 @@
 	:global(.dark) .marquee-caption {
 		color: rgb(148 163 184);
 	}
-
-
 </style>
