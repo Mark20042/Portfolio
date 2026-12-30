@@ -29,7 +29,6 @@ html.dark {
 	background-color: #111111;
 }
 
-/* Allow content to shrink inside shared grid and flex layouts. */
 main,
 main :where(.grid, .flex) > * {
 	min-width: 0;
@@ -56,6 +55,348 @@ main :where(img, video) {
 
 @media (prefers-reduced-motion: reduce) {
 	html {
+		scroll-behavior: auto !important;
+	}
+}
+
+/* ===== Hacker mode ===== */
+html.hacker-mode {
+	color-scheme: dark;
+}
+
+html.hacker-mode,
+html.hacker-mode body {
+	background-color: #050a07;
+}
+
+html.hacker-mode ::selection {
+	background-color: #14532d;
+	color: #e6ffe9;
+}
+
+/* Monospace text across the whole page */
+html.hacker-mode body,
+html.hacker-mode body * {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Base text and border colors for every element, including menus, footer and modals */
+html.hacker-mode body * {
+	color: #a7d8b3 !important;
+	border-color: #1b4a2d !important;
+}
+
+/* Tailwind background utilities */
+html.hacker-mode [class*='bg-']:not([class*='bg-linear']):not([class*='bg-gradient']):not([class*='bg-github']) {
+	background-color: #08140d !important;
+}
+html.hacker-mode [class*='bg-black/'],
+html.hacker-mode [class*='bg-slate-900/'] {
+	background-color: rgb(3 10 6 / 0.88) !important;
+}
+html.hacker-mode [class*='bg-linear'],
+html.hacker-mode [class*='bg-gradient'] {
+	background-image: linear-gradient(135deg, #0c2e1a, #1c6b3f) !important;
+}
+html.hacker-mode [class*='hover:bg-']:hover,
+html.hacker-mode .group:hover [class*='group-hover:bg-'] {
+	background-color: #0d2c1a !important;
+}
+
+/* Headings and accent text */
+html.hacker-mode body :is(h1, h2, h3, h4, h5, h6) {
+	color: #e6ffe9 !important;
+}
+html.hacker-mode [class*='text-sky-'],
+html.hacker-mode [class*='text-amber-'],
+html.hacker-mode [class*='text-indigo-'],
+html.hacker-mode [class*='text-blue-'] {
+	color: #4ade80 !important;
+}
+html.hacker-mode :is(
+		.aw-label,
+		.aw-meta,
+		.aw-award,
+		.case-index,
+		.step-kind,
+		.game-index,
+		.game-tags,
+		.work-panel-kind,
+		.work-info-idx,
+		.art-caption,
+		.marquee-caption,
+		.plate-label
+	) {
+	color: #4ade80 !important;
+}
+
+/* Hover and focus states */
+html.hacker-mode a:hover,
+html.hacker-mode button:hover,
+html.hacker-mode [class*='hover:text-']:hover,
+html.hacker-mode .group:hover [class*='group-hover:text-'] {
+	color: #4ade80 !important;
+}
+html.hacker-mode :focus-visible {
+	outline-color: #4ade80 !important;
+}
+
+/* Page shell */
+html.hacker-mode .portfolio-shell.portfolio-shell {
+	background-color: #050a07 !important;
+	background-image:
+		linear-gradient(rgb(34 197 94 / 0.07) 1px, transparent 1px),
+		linear-gradient(90deg, rgb(34 197 94 / 0.07) 1px, transparent 1px);
+	background-size: 32px 32px;
+}
+html.hacker-mode .bg-github-grid {
+	opacity: 0.22;
+}
+
+/* Side menu */
+html.hacker-mode .portfolio-shell > aside {
+	background-color: #07110b !important;
+	border-color: #1b4a2d !important;
+	box-shadow: inset -1px 0 0 rgb(34 197 94 / 0.08) !important;
+}
+html.hacker-mode .portfolio-shell > aside a:hover,
+html.hacker-mode .portfolio-shell > aside button:hover {
+	background-color: rgb(34 197 94 / 0.08) !important;
+}
+
+/* Bottom menu */
+html.hacker-mode .mobile-dock nav {
+	background-color: rgb(7 17 11 / 0.94) !important;
+	border-color: #1b4a2d !important;
+	box-shadow:
+		0 0 0 1px rgb(34 197 94 / 0.1),
+		0 18px 40px rgb(0 0 0 / 0.55) !important;
+}
+html.hacker-mode .mobile-dock nav a:hover,
+html.hacker-mode .mobile-dock nav button:hover {
+	background-color: rgb(34 197 94 / 0.12) !important;
+}
+html.hacker-mode .mobile-dock nav a[class*='bg-slate-100'] {
+	background-color: rgb(34 197 94 / 0.18) !important;
+	color: #4ade80 !important;
+}
+html.hacker-mode .mobile-dock nav span[class*='bg-slate-900'],
+html.hacker-mode .mobile-dock nav span[class*='bg-gradient'] {
+	background-color: #0d2c1a !important;
+	background-image: none !important;
+	color: #c9ffd6 !important;
+}
+
+/* Footer skyline */
+html.hacker-mode footer img {
+	opacity: 0.5 !important;
+	filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(2.4) brightness(0.6) !important;
+}
+
+/* Hero credential strip */
+html.hacker-mode .credential-marquee {
+	background-color: #07110b !important;
+	border-color: #1b4a2d !important;
+}
+html.hacker-mode .cred-grid {
+	background-color: #1b4a2d !important;
+}
+html.hacker-mode .cred-grid .marquee-cell {
+	background-color: #07110b !important;
+}
+html.hacker-mode .marquee-cell:hover .marquee-title,
+html.hacker-mode .marquee-cell:focus-visible .marquee-title {
+	color: #4ade80 !important;
+}
+html.hacker-mode .marquee-flag {
+	box-shadow: 0 0 0 1px #1b4a2d !important;
+}
+
+/* About staircase */
+html.hacker-mode .about-art,
+html.hacker-mode .stack-list {
+	--cube-off: #0a1a10 !important;
+	--cube-off-edge: #1b4a2d !important;
+	--art-glow: rgb(34 197 94 / 0.26) !important;
+	--art-shadow: rgb(0 0 0 / 0.5) !important;
+}
+html.hacker-mode .about-stage :is(.cube-col, .stack-step, .about-art) {
+	--cube-top-1: #4ade80 !important;
+	--cube-top-2: #22c55e !important;
+	--cube-left-1: #16a34a !important;
+	--cube-left-2: #14532d !important;
+	--cube-right-1: #166534 !important;
+	--cube-right-2: #052e16 !important;
+	--cube-glow: 34 197 94 !important;
+	--line-a: #22c55e !important;
+	--line-b: #86efac !important;
+}
+
+/* Education */
+html.hacker-mode .snake {
+	--edu-grad-1: #16a34a !important;
+	--edu-grad-2: #22c55e !important;
+	--edu-grad-3: #86efac !important;
+}
+html.hacker-mode .river-spark {
+	fill: #86efac !important;
+	filter: drop-shadow(0 0 5px rgb(74 222 128 / 0.9)) !important;
+}
+html.hacker-mode .tip-dot {
+	stroke: #050a07 !important;
+}
+html.hacker-mode .step-node {
+	background-color: #07110b !important;
+	border-color: #1b4a2d !important;
+	box-shadow: 0 0 0 1px rgb(34 197 94 / 0.35) !important;
+	color: #4ade80 !important;
+}
+html.hacker-mode .snake-row.is-reached .step-node {
+	background: linear-gradient(135deg, #0f3d22, #22c55e) !important;
+	border-color: transparent !important;
+	color: #eafff0 !important;
+}
+html.hacker-mode .media-plate {
+	background: linear-gradient(135deg, #06130c, #0b2114 55%, #07180e) !important;
+}
+html.hacker-mode .media-plate::before {
+	background-image: radial-gradient(rgb(74 222 128 / 0.22) 1px, transparent 1px) !important;
+}
+html.hacker-mode .media-frame::after {
+	background: radial-gradient(
+		circle at var(--mx, 50%) var(--my, 50%),
+		rgb(74 222 128 / 0.22),
+		transparent 55%
+	) !important;
+}
+html.hacker-mode .media-more,
+html.hacker-mode .media-zoom {
+	background-color: rgb(3 12 7 / 0.72) !important;
+}
+html.hacker-mode .lightbox {
+	background-color: rgb(2 8 5 / 0.88) !important;
+}
+html.hacker-mode .lightbox-btn {
+	background-color: #0a1a10 !important;
+	border-color: #1b4a2d !important;
+}
+html.hacker-mode .lightbox-btn:hover {
+	background-color: #12351f !important;
+	border-color: #4ade80 !important;
+}
+html.hacker-mode .lightbox-count {
+	color: #a7d8b3 !important;
+}
+
+/* Work */
+html.hacker-mode .work-modal {
+	background-color: rgb(2 8 5 / 0.84) !important;
+}
+html.hacker-mode .work-panel {
+	background-color: #07110b !important;
+	border-color: #1b4a2d !important;
+	box-shadow:
+		0 0 0 1px rgb(34 197 94 / 0.12),
+		0 30px 60px rgb(0 0 0 / 0.6) !important;
+}
+html.hacker-mode .work-panel-line {
+	background: linear-gradient(90deg, #16a34a, #4ade80, #86efac) !important;
+}
+html.hacker-mode .work-nav,
+html.hacker-mode .work-close {
+	background-color: #0a1a10 !important;
+	border-color: #1b4a2d !important;
+}
+html.hacker-mode .work-nav:hover,
+html.hacker-mode .work-close:hover {
+	border-color: #4ade80 !important;
+	color: #4ade80 !important;
+}
+html.hacker-mode .work-thumb.is-active {
+	outline-color: #4ade80 !important;
+}
+html.hacker-mode .case-open {
+	background-color: rgb(4 18 11 / 0.82) !important;
+}
+html.hacker-mode .case-line {
+	background: linear-gradient(90deg, #16a34a, #4ade80) !important;
+}
+html.hacker-mode .work-panel-rule {
+	background: linear-gradient(90deg, #22c55e, #86efac) !important;
+}
+html.hacker-mode .work-head-line,
+html.hacker-mode .aw-head-line {
+	background: linear-gradient(90deg, rgb(34 197 94 / 0.6), #1b4a2d) !important;
+}
+
+/* Awards */
+html.hacker-mode .aw-floor {
+	background: radial-gradient(ellipse at center, rgb(34 197 94 / 0.26), transparent 70%) !important;
+}
+html.hacker-mode .aw-rule {
+	background: linear-gradient(90deg, #22c55e, #15803d) !important;
+}
+html.hacker-mode .aw-tag,
+html.hacker-mode .work-tag {
+	background-color: rgb(34 197 94 / 0.06) !important;
+}
+
+/* Games */
+html.hacker-mode .game-link:hover .game-cta,
+html.hacker-mode .game-link:focus-visible .game-cta {
+	color: #4ade80 !important;
+}
+
+/* Thin divider rules */
+html.hacker-mode :is(.case-rule, .step-rule) {
+	background-color: #163a24 !important;
+	background-image: none !important;
+}
+
+/* Hacker mode buttons */
+.hacker-toggle {
+	display: flex;
+	min-height: 2.75rem;
+	align-items: center;
+	gap: 0.5rem;
+	border: 0;
+	padding: 0;
+	background: transparent;
+	font-size: 0.75rem;
+	font-weight: 600;
+	color: rgb(71 85 105);
+	cursor: pointer;
+}
+
+.hacker-toggle span {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+	color: rgb(16 185 129);
+}
+
+.hacker-toggle:hover,
+.hacker-toggle:focus-visible {
+	color: rgb(5 150 105);
+}
+
+.dark .hacker-toggle {
+	color: rgb(203 213 225);
+}
+
+html.hacker-mode .portfolio-shell .hacker-toggle,
+html.hacker-mode .portfolio-shell .hacker-toggle span {
+	color: #4ade80 !important;
+}
+
+html.hacker-mode .portfolio-shell > aside .hacker-toggle {
+	background-color: rgb(34 197 94 / 0.1) !important;
+	padding-inline: 0.5rem;
+	border-radius: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.hacker-mode * {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 		scroll-behavior: auto !important;
 	}
 }

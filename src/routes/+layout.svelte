@@ -10,6 +10,7 @@
 
 	let { children } = $props();
 	let isDark = $state(false);
+	let isHackerMode = $state(false);
 	const heroTheme = $state({
 		isDark: false,
 		toggleTheme
@@ -35,7 +36,15 @@
 			document.documentElement.classList.remove('dark');
 		}
 		heroTheme.isDark = isDark;
+		isHackerMode = localStorage.getItem('hacker-mode') === 'true';
+		document.documentElement.classList.toggle('hacker-mode', isHackerMode);
 	});
+
+	function toggleHackerMode() {
+		isHackerMode = !isHackerMode;
+		document.documentElement.classList.toggle('hacker-mode', isHackerMode);
+		localStorage.setItem('hacker-mode', String(isHackerMode));
+	}
 
 	function updateTheme() {
 		heroTheme.isDark = isDark;
@@ -60,7 +69,7 @@
 </svelte:head>
 
 <div
-	class="flex min-h-screen flex-col bg-white text-slate-900 selection:bg-black/10 dark:bg-[#111111] dark:text-slate-50 dark:selection:bg-white/10"
+	class="portfolio-shell flex min-h-screen flex-col bg-white text-slate-900 selection:bg-black/10 dark:bg-[#111111] dark:text-slate-50 dark:selection:bg-white/10"
 >
 	<!-- Top Full-Width GitHub Grid Banner -->
 	<div
@@ -105,6 +114,15 @@
 			</nav>
 			<div class="mt-auto space-y-5 border-t border-slate-200 pt-5 dark:border-slate-800">
 				<ThemeSwitch {isDark} {toggleTheme} />
+				<button
+					type="button"
+					class="hacker-toggle"
+					aria-pressed={isHackerMode}
+					onclick={toggleHackerMode}
+				>
+					<span aria-hidden="true">&gt;_</span>
+					{isHackerMode ? 'Exit hacker mode' : 'Hacker mode'}
+				</button>
 				<p
 					class="text-[10px] font-semibold tracking-wider text-slate-400 uppercase dark:text-slate-500"
 				>
@@ -126,6 +144,6 @@
 
 	<Footer />
 	<div class={$page.url.pathname === '/' ? 'lg:hidden' : ''}>
-		<Dock {isDark} {toggleTheme} />
+		<Dock {isDark} {toggleTheme} {isHackerMode} {toggleHackerMode} />
 	</div>
 </div>

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { page } from '$app/stores';
 
-	let { isDark, toggleTheme } = $props();
+	let { isDark, toggleTheme, isHackerMode, toggleHackerMode } = $props();
 
 	let currentPath = $derived($page.url.pathname);
 </script>
@@ -11,7 +11,7 @@
 >
 	<nav
 		aria-label="Main navigation"
-		class="hide-scrollbar pointer-events-auto flex max-w-[95vw] items-center gap-2 overflow-x-auto rounded-full border border-slate-200 bg-white/80 px-4 py-3 shadow-lg backdrop-blur-xl transition-all duration-500 ease-out sm:gap-4 sm:px-6 sm:py-4 md:gap-6 md:px-8 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-black/50"
+		class="hide-scrollbar pointer-events-auto flex max-w-[95vw] items-center gap-0 overflow-x-auto rounded-full border border-slate-200 bg-white/80 px-2 py-3 shadow-lg backdrop-blur-xl transition-all duration-500 ease-out sm:gap-4 sm:px-6 sm:py-4 md:gap-6 md:px-8 dark:border-slate-800 dark:bg-slate-900/80 dark:shadow-black/50"
 	>
 		<!-- Home Icon -->
 		<div class="group relative flex justify-center">
@@ -242,6 +242,23 @@
 		</div>
 		<div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
 
+		<!-- Hacker Mode Toggle -->
+		<div class="group relative flex shrink-0 justify-center">
+			<button
+				type="button"
+				onclick={toggleHackerMode}
+				class="p-2 font-mono text-sm font-bold text-slate-600 transition-colors hover:text-emerald-500 dark:text-slate-400"
+				aria-label={isHackerMode ? 'Turn off hacker mode' : 'Turn on hacker mode'}
+				aria-pressed={isHackerMode}
+			>
+				&gt;_
+			</button>
+			<span
+				class="pointer-events-none absolute -top-12 translate-y-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-white opacity-0 shadow-xl transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 dark:bg-white dark:text-slate-900"
+				>{isHackerMode ? 'Exit hacker mode' : 'Hacker mode'}</span
+			>
+		</div>
+
 		<!-- Theme Toggle Icon -->
 		<div class="group relative flex shrink-0 justify-center">
 			<button
@@ -294,11 +311,18 @@
 	nav a,
 	nav button {
 		display: inline-flex;
-		min-width: 44px;
+		min-width: 38px;
 		min-height: 44px;
 		align-items: center;
 		justify-content: center;
 		touch-action: manipulation;
+	}
+
+	@media (min-width: 640px) {
+		nav a,
+		nav button {
+			min-width: 44px;
+		}
 	}
 
 	nav a:focus-visible,

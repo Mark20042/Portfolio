@@ -42,6 +42,7 @@
 		href?: string;
 		action?: 'dict';
 		hoverClass: string;
+		tint: string;
 	};
 
 	const heroCredentials: HeroCredential[] = [
@@ -51,7 +52,8 @@
 			shortLabel: 'Top 116 on GitHub',
 			caption: 'GitHub rank',
 			href: 'https://github.com/gayanvoice/top-github-users/blob/main/markdown/followers/philippines.md',
-			hoverClass: 'hover:text-slate-900 dark:hover:text-white'
+			hoverClass: 'hover:text-slate-900 dark:hover:text-white',
+			tint: '125 140 160'
 		},
 		{
 			id: 'google',
@@ -59,7 +61,8 @@
 			shortLabel: '83 Cloud badges',
 			caption: 'Google Cloud',
 			href: 'https://www.skills.google/public_profiles/d78b6fd0-7c12-4c4d-9646-24856704ea97',
-			hoverClass: 'hover:text-yellow-600 dark:hover:text-yellow-400'
+			hoverClass: 'hover:text-yellow-600 dark:hover:text-yellow-400',
+			tint: '214 148 12'
 		},
 		{
 			id: 'react',
@@ -67,7 +70,8 @@
 			shortLabel: 'React certified',
 			caption: 'Junior developer',
 			href: 'https://certificates.dev/c/a182214f-2817-44f1-aca5-116ab2b162c1',
-			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400'
+			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400',
+			tint: '37 99 235'
 		},
 		{
 			id: 'dict',
@@ -75,7 +79,8 @@
 			shortLabel: 'DICT Level 2',
 			caption: 'Cybersecurity',
 			action: 'dict',
-			hoverClass: 'hover:text-indigo-600 dark:hover:text-indigo-400'
+			hoverClass: 'hover:text-indigo-600 dark:hover:text-indigo-400',
+			tint: '99 102 241'
 		},
 		{
 			id: 'datacamp',
@@ -83,7 +88,8 @@
 			shortLabel: 'AI Engineer',
 			caption: 'DataCamp',
 			href: 'https://www.datacamp.com/certificate/AIEDA0016778679335',
-			hoverClass: 'hover:text-green-600 dark:hover:text-green-400'
+			hoverClass: 'hover:text-green-600 dark:hover:text-green-400',
+			tint: '22 163 74'
 		},
 		{
 			id: 'oracle-agentic',
@@ -91,7 +97,8 @@
 			shortLabel: 'Agentic AI',
 			caption: 'Oracle',
 			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=4C1B1866C6AAD8300EAA6949385ECEB2B19B0821AF31C7E356EA9D3113678ABB',
-			hoverClass: 'hover:text-red-600 dark:hover:text-red-400'
+			hoverClass: 'hover:text-red-600 dark:hover:text-red-400',
+			tint: '220 38 38'
 		},
 		{
 			id: 'oracle-oci',
@@ -99,7 +106,8 @@
 			shortLabel: 'Oracle Cloud',
 			caption: 'Architect associate',
 			href: 'https://catalog-education.oracle.com/ords/certview/sharebadge?id=131EC2275FD9FCDCFEDF96C462CB51E8141FB7D57FA14DCBD51DBB380C8E63DC',
-			hoverClass: 'hover:text-red-600 dark:hover:text-red-400'
+			hoverClass: 'hover:text-red-600 dark:hover:text-red-400',
+			tint: '220 38 38'
 		},
 		{
 			id: 'microsoft',
@@ -107,7 +115,8 @@
 			shortLabel: 'SQL AI Dev',
 			caption: 'Microsoft',
 			href: 'https://learn.microsoft.com/en-us/users/MarkJosephPotot-1842/credentials/9B5FE01DF453E90E?ref=https%3a%2f%2fwww.linkedin.com%2f',
-			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400'
+			hoverClass: 'hover:text-blue-600 dark:hover:text-blue-400',
+			tint: '37 99 235'
 		},
 		{
 			id: 'mongodb',
@@ -115,12 +124,21 @@
 			shortLabel: 'MongoDB Dev',
 			caption: 'Associate developer',
 			href: 'https://learn.mongodb.com/c/YxmrFHCyTAKljJjnNP2kRg',
-			hoverClass: 'hover:text-green-600 dark:hover:text-green-400'
+			hoverClass: 'hover:text-green-600 dark:hover:text-green-400',
+			tint: '22 163 74'
 		}
 	];
 
-	const marqueeTop = heroCredentials.slice(0, 5);
-	const marqueeBottom = heroCredentials.slice(5);
+	const reducedMotion = () =>
+		typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	function moveGlow(event: PointerEvent) {
+		if (event.pointerType === 'touch' || reducedMotion()) return;
+		const el = event.currentTarget as HTMLElement;
+		const rect = el.getBoundingClientRect();
+		el.style.setProperty('--mx', `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
+		el.style.setProperty('--my', `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
+	}
 
 	onMount(() => {
 		mounted = true;
@@ -217,12 +235,12 @@
 
 {#snippet credentialIcon(id: string)}
 	{#if id === 'github'}
-		<Github class="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+		<Github class="h-4 w-4 sm:h-4.5 sm:w-4.5" />
 	{:else if id === 'google'}
 		<img src={googleLogo} alt="" class="h-4 w-4 shrink-0 object-contain sm:h-5 sm:w-5" />
 	{:else if id === 'react'}
 		<svg
-			class="h-3.5 w-3.5 shrink-0 text-blue-600 sm:h-4 sm:w-4"
+			class="h-4 w-4 shrink-0 text-blue-600 sm:h-4.5 sm:w-4.5"
 			viewBox="0 0 34 34"
 			fill="currentColor"
 			xmlns="http://www.w3.org/2000/svg"
@@ -233,29 +251,45 @@
 			/>
 		</svg>
 	{:else if id === 'dict'}
-		<img src={dictLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+		<img src={dictLogo} alt="" class="h-4 w-auto shrink-0 sm:h-5" />
 	{:else if id === 'datacamp'}
-		<img src={dataCampLogo} alt="" class="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+		<img src={dataCampLogo} alt="" class="h-4 w-4 shrink-0 sm:h-4.5 sm:w-4.5" />
 	{:else if id === 'oracle-agentic' || id === 'oracle-oci'}
-		<img src={oracleLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+		<img src={oracleLogo} alt="" class="h-4 w-auto shrink-0 sm:h-5" />
 	{:else if id === 'microsoft'}
-		<img src={microsoftLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+		<img src={microsoftLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4.5" />
 	{:else if id === 'mongodb'}
-		<img src={mongoDbLogo} alt="" class="h-3.5 w-auto shrink-0 sm:h-4" />
+		<img src={mongoDbLogo} alt="" class="h-4 w-auto shrink-0 sm:h-5" />
 	{/if}
 {/snippet}
 
-{#snippet marqueeCell(item: HeroCredential, emphasis: boolean, clone: boolean)}
+{#snippet cellArrow()}
+	<span class="cell-arrow" aria-hidden="true">
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2"
+			stroke-linecap="round"
+			stroke-linejoin="round"
+		>
+			<path d="M7 17 17 7" />
+			<path d="M8 7h9v9" />
+		</svg>
+	</span>
+{/snippet}
+
+{#snippet credentialCell(item: HeroCredential)}
 	{#if item.action === 'dict'}
 		<button
 			type="button"
 			class="marquee-cell"
-			class:is-emphasis={emphasis}
-			class:is-github={item.id === 'github'}
+			style={`--tint: ${item.tint};`}
 			aria-label={item.label}
-			tabindex={clone ? -1 : 0}
+			onpointermove={moveGlow}
 			onclick={() => (showDictModal = true)}
 		>
+			<span class="cell-shine" aria-hidden="true"></span>
 			<span class="marquee-logo">{@render credentialIcon(item.id)}</span>
 			<span class="marquee-copy">
 				<span class="marquee-title">{item.shortLabel}</span>
@@ -263,6 +297,7 @@
 					<span class="marquee-caption">{item.caption}</span>
 				</span>
 			</span>
+			{@render cellArrow()}
 		</button>
 	{:else}
 		<a
@@ -270,11 +305,11 @@
 			target="_blank"
 			rel="noopener noreferrer"
 			class="marquee-cell"
-			class:is-emphasis={emphasis}
-			class:is-github={item.id === 'github'}
+			style={`--tint: ${item.tint};`}
 			aria-label={item.label}
-			tabindex={clone ? -1 : undefined}
+			onpointermove={moveGlow}
 		>
+			<span class="cell-shine" aria-hidden="true"></span>
 			<span class="marquee-logo">{@render credentialIcon(item.id)}</span>
 			<span class="marquee-copy">
 				<span class="marquee-title">{item.shortLabel}</span>
@@ -285,6 +320,7 @@
 					{/if}
 				</span>
 			</span>
+			{@render cellArrow()}
 		</a>
 	{/if}
 {/snippet}
@@ -503,28 +539,11 @@
 	</div>
 
 	<div class="credential-marquee mt-8" aria-label="Credentials">
-		<div class="marquee-row">
-			<div class="marquee-track">
-				{#each [0, 1] as copy (copy)}
-					<div class="marquee-group" aria-hidden={copy === 1}>
-						{#each [...marqueeTop, ...marqueeTop] as item, index (`top-${copy}-${index}`)}
-							{@render marqueeCell(item, false, copy === 1 || index >= marqueeTop.length)}
-						{/each}
-					</div>
-				{/each}
-			</div>
-		</div>
-		<div class="marquee-row">
-			<div class="marquee-track is-reverse">
-				{#each [0, 1] as copy (copy)}
-					<div class="marquee-group" aria-hidden={copy === 1}>
-						{#each [...marqueeBottom, ...marqueeBottom, ...marqueeBottom] as item, index (`bottom-${copy}-${index}`)}
-							{@render marqueeCell(item, true, copy === 1 || index >= marqueeBottom.length)}
-						{/each}
-					</div>
-				{/each}
-			</div>
-		</div>
+		<StaggerReveal className="cred-grid" delay={0} stagger={55} duration={650} distance={18}>
+			{#each heroCredentials as item (item.id)}
+				{@render credentialCell(item)}
+			{/each}
+		</StaggerReveal>
 	</div>
 	</div>
 {/if}
@@ -610,7 +629,25 @@
 		border: 1px solid rgb(226 232 240);
 		border-radius: 1.15rem;
 		background: rgb(255 255 255);
-		mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+	}
+
+	:global(.cred-grid) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1px;
+		background: rgb(226 232 240);
+	}
+
+	@media (max-width: 639px) {
+		.marquee-cell:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	@media (min-width: 640px) {
+		:global(.cred-grid) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 
 	@media (min-width: 1024px) {
@@ -618,85 +655,133 @@
 			border-right: 0;
 			border-left: 0;
 			border-radius: 0;
-			mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
 		}
 	}
 
-	.marquee-row + .marquee-row {
-		border-top: 1px solid rgb(226 232 240);
-	}
-
-	.marquee-track {
-		display: flex;
-		width: max-content;
-		animation: credential-marquee 38s linear infinite;
-	}
-
-	.marquee-track.is-reverse {
-		animation-direction: reverse;
-		animation-duration: 44s;
-	}
-
-	.credential-marquee:hover .marquee-track,
-	.credential-marquee:focus-within .marquee-track {
-		animation-play-state: paused;
-	}
-
-	.marquee-group {
-		display: flex;
-	}
-
 	.marquee-cell {
+		--tint: 56 189 248;
+		position: relative;
 		display: flex;
-		width: 214px;
-		flex-shrink: 0;
+		width: 100%;
+		height: 100%;
 		align-items: center;
-		gap: 0.7rem;
-		border-right: 1px solid rgb(226 232 240);
-		padding: 0.95rem 1rem;
+		gap: 0.5rem;
+		overflow: hidden;
+		padding: 0.9rem 0.65rem;
+		background: rgb(255 255 255);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6);
 		color: rgb(15 23 42);
 		text-align: left;
 		cursor: pointer;
+		transition: background-color 260ms ease;
 	}
 
-	.marquee-cell.is-emphasis {
-		width: 228px;
-		padding-top: 1.05rem;
-		padding-bottom: 1.05rem;
+	.marquee-cell:hover {
+		background: rgb(248 250 252);
 	}
 
-	.marquee-cell.is-github {
-		width: 248px;
+	.marquee-cell::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		background: radial-gradient(
+			circle at var(--mx, 50%) var(--my, 50%),
+			rgb(var(--tint) / 0.16),
+			transparent 62%
+		);
+		opacity: 0;
+		transition: opacity 260ms ease;
+	}
+
+	.marquee-cell::after {
+		content: '';
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		height: 2px;
+		background: rgb(var(--tint));
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.cell-shine {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+		background: linear-gradient(
+			115deg,
+			transparent 22%,
+			rgb(56 189 248 / 0.12) 40%,
+			rgb(186 230 253 / 0.3) 50%,
+			rgb(56 189 248 / 0.12) 60%,
+			transparent 78%
+		);
+	}
+
+	.marquee-cell:hover::before,
+	.marquee-cell:focus-visible::before,
+	.marquee-cell:active::before {
+		opacity: 1;
+	}
+
+	.marquee-cell:hover::after,
+	.marquee-cell:focus-visible::after {
+		transform: scaleX(1);
+	}
+
+	@media (min-width: 640px) {
+		.marquee-cell {
+			gap: 0.85rem;
+			padding: 1.1rem 2.2rem 1.1rem 1.15rem;
+		}
 	}
 
 	@media (min-width: 1024px) {
 		.marquee-cell {
-			width: 240px;
-			gap: 0.85rem;
-			padding: 1.15rem 1.35rem;
-		}
-
-		.marquee-cell.is-emphasis {
-			width: 260px;
-			padding-top: 1.35rem;
-			padding-bottom: 1.35rem;
-		}
-
-		.marquee-cell.is-github {
-			width: 268px;
+			gap: 0.95rem;
+			padding: 1.3rem 2.5rem 1.3rem 1.4rem;
 		}
 	}
 
 	.marquee-logo {
+		position: relative;
+		z-index: 1;
 		display: flex;
-		height: 1.5rem;
-		width: 1.5rem;
+		height: 1.25rem;
+		width: 1.25rem;
 		flex-shrink: 0;
 		align-items: center;
 		justify-content: center;
+		color: rgb(var(--tint));
+		transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.marquee-cell:hover .marquee-logo,
+	.marquee-cell:focus-visible .marquee-logo {
+		transform: translateY(-2px) scale(1.12) rotate(-4deg);
+	}
+
+	@media (min-width: 640px) {
+		.marquee-logo {
+			height: 1.5rem;
+			width: 1.5rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.marquee-logo {
+			height: 1.7rem;
+			width: 1.7rem;
+		}
 	}
 
 	.marquee-copy {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		min-width: 0;
 		flex: 1;
@@ -705,11 +790,25 @@
 	}
 
 	.marquee-title {
-		font-size: 0.92rem;
+		font-size: 0.79rem;
 		font-weight: 650;
 		letter-spacing: -0.02em;
-		line-height: 1.2;
-		white-space: nowrap;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+		transition: color 220ms ease;
+	}
+
+	@media (min-width: 640px) {
+		.marquee-title {
+			font-size: 0.98rem;
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.marquee-title {
+			font-size: 1.04rem;
+			letter-spacing: -0.025em;
+		}
 	}
 
 	.marquee-caption-row {
@@ -718,25 +817,19 @@
 		gap: 0.4rem;
 	}
 
-	.marquee-cell.is-emphasis .marquee-title {
-		font-size: 1.05rem;
-		font-weight: 700;
-		letter-spacing: -0.04em;
-	}
-
-	@media (min-width: 1024px) {
-		.marquee-cell.is-emphasis .marquee-title {
-			font-size: 1.35rem;
-		}
-	}
-
 	.marquee-caption {
-		font-size: 0.62rem;
+		font-size: 0.56rem;
 		font-weight: 600;
-		letter-spacing: 0.08em;
+		letter-spacing: 0.07em;
 		text-transform: uppercase;
 		color: rgb(100 116 139);
-		white-space: nowrap;
+	}
+
+	@media (min-width: 640px) {
+		.marquee-caption {
+			font-size: 0.62rem;
+			letter-spacing: 0.1em;
+		}
 	}
 
 	@media (min-width: 1024px) {
@@ -755,9 +848,53 @@
 		box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12);
 	}
 
+	.cell-arrow {
+		display: none;
+		position: absolute;
+		top: 0.7rem;
+		right: 0.7rem;
+		z-index: 1;
+		place-items: center;
+		width: 1.75rem;
+		height: 1.75rem;
+		border: 1px solid rgb(var(--tint) / 0.28);
+		border-radius: 999px;
+		background: rgb(var(--tint) / 0.1);
+		color: rgb(var(--tint));
+		opacity: 0;
+		transform: translate(-4px, 4px);
+		transition:
+			opacity 240ms ease,
+			transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+			background-color 240ms ease;
+	}
+
+	.cell-arrow svg {
+		width: 0.8rem;
+		height: 0.8rem;
+	}
+
+	@media (min-width: 640px) {
+		.cell-arrow {
+			display: grid;
+		}
+
+		.marquee-cell:hover .cell-arrow,
+		.marquee-cell:focus-visible .cell-arrow {
+			background: rgb(var(--tint) / 0.18);
+			opacity: 1;
+			transform: translate(0, 0);
+		}
+	}
+
 	.marquee-cell:hover .marquee-title,
 	.marquee-cell:focus-visible .marquee-title {
-		color: rgb(2 132 199);
+		color: rgb(var(--tint));
+	}
+
+	:global(.dark) .marquee-cell:hover .marquee-title,
+	:global(.dark) .marquee-cell:focus-visible .marquee-title {
+		color: color-mix(in srgb, rgb(var(--tint)) 70%, white);
 	}
 
 	.marquee-cell:focus-visible {
@@ -765,14 +902,38 @@
 		outline-offset: -2px;
 	}
 
-	:global(.dark) .credential-marquee,
-	:global(.dark) .marquee-row + .marquee-row,
-	:global(.dark) .marquee-cell {
+	:global(.dark) .credential-marquee {
 		border-color: rgb(255 255 255 / 0.1);
+		background: #0a0a0a;
 	}
 
-	:global(.dark) .credential-marquee {
+	:global(.dark .cred-grid) {
+		background: rgb(255 255 255 / 0.1);
+	}
+
+	:global(.dark) .marquee-cell {
 		background: #0a0a0a;
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+	}
+
+	:global(.dark) .marquee-cell:hover {
+		background: #101216;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.marquee-cell,
+		.marquee-cell::before,
+		.marquee-cell::after,
+		.marquee-logo,
+		.marquee-title,
+		.cell-arrow {
+			transition: none !important;
+		}
+
+		.marquee-cell:hover .marquee-logo,
+		.marquee-cell:focus-visible .marquee-logo {
+			transform: none;
+		}
 	}
 
 	:global(.dark) .marquee-flag {
@@ -787,22 +948,5 @@
 		color: rgb(148 163 184);
 	}
 
-	@keyframes credential-marquee {
-		from {
-			transform: translateX(0);
-		}
-		to {
-			transform: translateX(-50%);
-		}
-	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.marquee-track {
-			animation: none;
-		}
-
-		.credential-marquee {
-			mask-image: none;
-		}
-	}
 </style>
